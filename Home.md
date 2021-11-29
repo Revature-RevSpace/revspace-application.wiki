@@ -7,6 +7,21 @@ This repository houses two sub-repositories:
 ## revspace-backend
 This repository contains the source code for a Maven project that can be used to build the backend web server.
 
+How to deploy the backend server:
+
+1. Clone the revspace-backend repository
+2. From the cloned directory, these shell commands can be run:
+```sh
+# Compile the project, run unit tests, build a jar if the tests succeed
+mvn -DDB_URL=${DB_URL} -DDB_USERNAME=${DB_USERNAME} -DDB_PASSWORD=${DB_PASSWORD} clean package -f RevSpaceWebService/pom.xml
+
+# Stop the currently-running server if a previously deployed server is currently running
+kill `lsof -t -i:8081` -9 >/dev/null 2>&1 || :
+
+# Run built jar on a separate thread
+java -jar -DDB_URL=${DB_URL} -DDB_USERNAME=${DB_USERNAME} -DDB_PASSWORD=${DB_PASSWORD} -DSERVER_PORT=8081 ./RevSpaceWebService/target/revspace*.war &
+```
+
 ## revspace-frontend
 This repository is further subdivided into two additional projects:
 
