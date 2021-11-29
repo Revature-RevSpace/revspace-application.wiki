@@ -12,19 +12,20 @@ How to deploy the backend server:
 1. Clone the revspace-backend repository
 2. From the cloned directory, these shell commands can be run:
 ```sh
-# Declare environment variables if needed
+# Environment Variables:
 DB_URL=url/to/your/database
 DB_USERNAME=yourDatabaseUsername
 DB_PASSWORD=yourDatabasePassword
+SERVER_PORT=8081 # The port to run the server on
 
 # Compile the project, run unit tests, build a jar if the tests succeed
 mvn -DDB_URL=${DB_URL} -DDB_USERNAME=${DB_USERNAME} -DDB_PASSWORD=${DB_PASSWORD} clean package -f RevSpaceWebService/pom.xml
 
 # Stop the currently-running server if a previously deployed server is currently running
-kill `lsof -t -i:8081` -9 >/dev/null 2>&1 || :
+kill `lsof -t -i:8081` -9 >/dev/null 2>&1 || : # if server isn't running, ignore errors and continue
 
 # Run built jar on a separate thread
-java -jar -DDB_URL=${DB_URL} -DDB_USERNAME=${DB_USERNAME} -DDB_PASSWORD=${DB_PASSWORD} -DSERVER_PORT=8081 ./RevSpaceWebService/target/revspace*.war &
+java -jar -DDB_URL=${DB_URL} -DDB_USERNAME=${DB_USERNAME} -DDB_PASSWORD=${DB_PASSWORD} -DSERVER_PORT=${SERVER_PORT} ./RevSpaceWebService/target/revspace*.war &
 ```
 
 See [Environment Configuration](https://github.com/Revature-RevSpace/revspace-application/wiki/Environment-Configuration) for more information on environment variables.
